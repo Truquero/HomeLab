@@ -1,20 +1,29 @@
 # Setup Defender
 
-We are doing to install wazuh in the machine of the defender to analyze and visualize the data.
+The Defender runs **Wazuh** to collect, analyze and visualize the logs sent by the Victim.
 
-The defender is going to have the wazuh indexer,server and dashboard. In order to install this requirements follow the next steps
+The Defender hosts the three central Wazuh components: the indexer, the server and the dashboard. To install all of them, run the following command:
 
-Enter the next code:
-
-```
+```bash
 curl -sO https://packages.wazuh.com/4.14/wazuh-install.sh && sudo bash ./wazuh-install.sh -a
 ```
 
-Once the installation is finished, it will grant the credentials to enter the dashboard.
+When the installation finishes, the installer prints the admin credentials for the dashboard. Save them.
 
-To enter the dashboard open a search engine and search the next url and log in.
+To find the Defender's IP address, run:
+
+```bash
+ip a
+```
+
+Then open a browser and go to the following URL, replacing `IP_DEFENDER` with that address, and log in:
+
 ```
 https://IP_DEFENDER
 ```
 
-![](img/setup-defender-01.png)
+The dashboard uses a self-signed certificate, so the browser will show a security warning the first time. Accept it to continue.
+
+![Wazuh dashboard](img/setup-defender-01.png)
+
+Next step: [Setup Victim](03-setup-victim.md).
